@@ -1,3 +1,3 @@
 Welcome to the asm465 wiki!
 
-[Fileformat](fileformat)
+[File format](fileformat)
