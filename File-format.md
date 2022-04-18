@@ -16,6 +16,7 @@ have been added to the 'official ABNF' in order to make specifying a Commodore 8
 * Additional core rules:
   * BYTE
   * WORD
+  * LEND: end of a tokenised line, defaults to $FF
   * TEND: end of a text byte, defaults to $FF
 * Additional operators
   * | combines bits into bitfield
@@ -36,8 +37,9 @@ body           = *line
 symbol         = ALPHA *(ALPHA / '_' / '.') TEND
 
 line           = lineType lineSize lineAddress lineContent
+              =/ LT_EMPTY lineSize lineAddress
 
-lineType       = LT_RELAD | LT_COMM | LT_MCUSE | LT_MCDEF | LT_DIR | LT_LBUSE | LT_INST | LT_LBDEF
+lineType       = [LT_RELAD] | [LT_COMM] | [LT_MCUSE] | [LT_MCDEF] | [LT_DIR] | [LT_LBUSE] | [LT_INST] | [LT_LBDEF]
 
 LT_RELAD       = %1000_0000             ; Line address is relative if set, absolute if unset
 LT_COMM        = %0100_0000             ; Line contains a comment
@@ -47,15 +49,18 @@ LT_DIR         = %0000_1000             ; Line uses a directive
 LT_LBUSE       = %0000_0100             ; Line uses a label
 LT_INST        = %0000_0010             ; Line contains instruction
 LT_LBDEF       = %0000_0001             ; Line defines a label
+LT_EMPTY       = %0000_0000             ; Empty lines
 
-lineSize       = BYTE
+lineSize       = BYTE                   ; specifies length to tokenised line from the first byte, 
+                                        ; except for lineType == LT_EMPTY : then it specifies the number of empty lines.
+
 lineAddress    = WORD
 
 lineContent    = labelDef [instruction / directive] [comment]
               =/ instruction / directive [comment]
               =/ comment
               =/ macroDef [comment]
-
+              
 column         = BYTE
 labelDef       = column symbol
 instruction    = column instToken column [instOperand]
