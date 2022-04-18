@@ -65,7 +65,12 @@ column         = BYTE
 labelDef       = column symbol
 instruction    = column instToken column [instOperand]
 instToken      = BYTE
-instOperand    = column (addressingMode | valueDef) 
+instOperand    = column (addressingMode | valueDef) [operValue]
+operValue      = BYTE          ; addressingMode must be: AM_IMM / AM_BP / AM_BPQ / AM_BPX / ...
+              =/ WORD          ; addressingMode must be: AM_IMW / AM_ABS / AM_ABX / AM_ABY / ...
+              =/ labelUse      ; addressingMode may not be: AM_IMP
+              =/ expression    ; 
+
 addressingMode = AM_IMP / AM_ACC / AM_IMM / AM_IMW / AM_BP  / AM_BPQ / AM_BPX / AM_ABS / AM_ABX / AM_ABY 
               =/ AM_REL / AM_RLW / AM_XIN / AM_INY / AM_INZ / AM_IND / AM_BPR
                                ; bit 0-4
