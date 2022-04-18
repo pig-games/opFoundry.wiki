@@ -5,4 +5,4 @@ The number in the name is a combination of the cpu names: 45(gs02) and 65(02).
 
 [Design goals](designgoals)
 
-[File format](fileformat)
+[File format](File-format)
