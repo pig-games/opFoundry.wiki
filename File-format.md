@@ -12,6 +12,7 @@ The definition below uses an 'Augmented Backus-Nauer Form' like notation to form
 have been added to the 'official ABNF' in order to make specifying a Commodore 8-bit data format a bit easier. In general, character values are assumed to be ScreenCode (default) or Petscii (explicitly specified), this may change as does everything.
 
 * Prefer inCase over use of '-' to separate words in production rule names
+* Multi-line production rule does not have to repeat the rule name for each line 
 * Additional core rules:
   * BYTE
   * WORD
