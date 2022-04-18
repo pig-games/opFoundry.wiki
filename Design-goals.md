@@ -1,4 +1,4 @@
-#Design goals
+#Design goals#
 
 This editor/assembler has some very specific design goals.
 
