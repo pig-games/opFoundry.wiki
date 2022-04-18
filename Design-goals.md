@@ -1,5 +1,3 @@
-#Design goals#
-
 This editor/assembler has some very specific design goals.
 
 1. Run natively on the Mega65.
