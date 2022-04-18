@@ -13,14 +13,14 @@ have been added to the 'official ABNF' in order to make specifying a Commodore 8
 
 * Prefer inCase over use of '-' to separate words in production rule names
 * Additional core rules:
-** BYTE
-** WORD
-** TEND: end of a text byte, defaults to $FF
+  * BYTE
+  * WORD
+  * TEND: end of a text byte, defaults to $FF
 * Additional operators
-** | combines bits into bitfield
+  * | combines bits into bitfield
 * Terminal value prefixes, where unambiguous the first % is left out
-** %%: binary
-** %$: hex
+  * %%: binary
+  * %$: hex
 
 
 ```
