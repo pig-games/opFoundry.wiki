@@ -34,7 +34,7 @@ startOfBody    = WORD
 status         = addressResolvedLine
 body           = *line
 
-symbol         = ALPHA *(ALPHA / '_' / '.') TEND
+symbol         = ALPHA *(ALPHA / '_') TEND
 
 line           = lineType lineSize lineAddress lineContent
               =/ LT_EMPTY lineSize lineAddress
@@ -66,21 +66,44 @@ labelDef       = column symbol
 instruction    = column instToken column [instOperand]
 instToken      = BYTE
 instOperand    = column (addressingMode | valueDef) [operValue]
-operValue      = BYTE          ; addressingMode must be: AM_IMM / AM_BP / AM_BPQ / AM_BPX / ...
-              =/ WORD          ; addressingMode must be: AM_IMW / AM_ABS / AM_ABX / AM_ABY / ...
-              =/ labelUse      ; addressingMode may not be: AM_IMP
-              =/ expression    ; 
+operValue      = value
+              =/ 'a' / 'A'     ; only for addressingMode AM_ACC
+
+value          = BYTE      
+              =/ WORD      
+              =/ labelUse  
+              =/ expression
+
+labelUse       = column symbol *symbol    ; unresolved label: the '.' separated names representing the fully qualified label
+                                          ; the TEND terminating each symbol represents the '.' and the end of the full qualified label
+              =/ column %$00 1*BYTE       ; resolved label: a list of label id's, representing the fully qualified label
 
 addressingMode = AM_IMP / AM_ACC / AM_IMM / AM_IMW / AM_BP  / AM_BPQ / AM_BPX / AM_ABS / AM_ABX / AM_ABY 
               =/ AM_REL / AM_RLW / AM_XIN / AM_INY / AM_INZ / AM_IND / AM_BPR
                                ; bit 0-4
 
-AM_IMP         = 0             ; implied
-AM_ACC         = 1             ; accumulator
-AM_IMM         = 2             ; immediate
-AM_IMW         = 3             ; immediate word
-AM_BP          = 4             ; base page
-AM_BPQ         = 5             ; base page quad
+valueDef       = VP_HEX / VP_DEC / VP_BIN / VP_OCT / VP_EXP / VP_LAB 
+                                ; bit 5-7, if applicable specifies the base of the operand (for example with AM_IMM)
+                                ; or whether the value comes from a label or expression
+
+directive      = DIR_BYTE 1*(valueDef byteListValue)    ; the valueDef also represents the ',' between values
+              /= DIR_WORD 1*(valueDef wordListValue)    ; valueDef must be != VP_CHR
+              /= DIR_TEXT column *VCHAR TEND
+              /= 
+
+DIR_BYTE       = 1      ; .byte
+DIR_WORD       = 2      l .word
+DIR_TEXT       = 3      l .text
+DIR_
+
+byteListValue  = column (BYTE / labelUse / expression)
+
+AM_IMP         = 0             ; implied        -> valueDef must == 0, no operValue is allowed
+AM_ACC         = 1             ; accumulator    -> operValue may be only ['a' / 'A']
+AM_IMM         = 2             ; immediate      -> valueDef must be >= 1<<5, operValue must be a BYTE
+AM_IMW         = 3             ; immediate word -> valueDef must be >= 1<<5, operValue must be a WORD
+AM_BP          = 4             ; base page      -> valueDef must be >= 1<<5, operValue must be a BYTE
+AM_BPQ         = 5             ; base page quad -> valueDef must be >= 1<<5, operValue must be a BYTE
 AM_BPX         = 6             ; 
 AM_ABS         = 7
 AM_ABX         = 8
@@ -92,17 +115,14 @@ AM_INY         = 13
 AM_INZ         = 14
 AM_IND         = 15
 AM_BPR         = 16                               
-valueDef       = VP_HEX / VP_DEC / VP_BIN / VP_OCT / VP_EXP / VP_LAB 
-                                ; bit 5-7, if applicable specifies the base of the operand (for example with AM_IMM)
-                                ; or whether the value comes from a label or expression
 
-VP_HEX         = 1<<5           ; hexadecimal, e.g.: #$0A
-VP_DEC         = 2<<5           ; decimal, e.g.:     #10
-VP_BIN         = 3<<5           ; binary, e.g.:      #%00001010
-VP_OCT         = 4<<5           ; octal, e.g.:       #o12
-VP_EXP         = 5<<5           ; expression, e.g.:  #SomeLabel + 1
-VP_LAB         = 6<<5           ; label, e.g.:       #SomeLabel
-
+VP_HEX         = 1<<5           ; hexadecimal, e.g.: $0A
+VP_DEC         = 2<<5           ; decimal, e.g.:     10
+VP_BIN         = 3<<5           ; binary, e.g.:      %00001010
+VP_OCT         = 4<<5           ; octal, e.g.:       o12
+VP_EXP         = 5<<5           ; expression, e.g.:  SomeLabel + 1
+VP_LAB         = 6<<5           ; label, e.g.:       SomeLabel
+VP_CHR         = 7<<5           ; literal character, e.g. 'a'
 ```
 
 
