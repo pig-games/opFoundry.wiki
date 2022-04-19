@@ -1,4 +1,4 @@
-The file format shares the exact same layout as the in-editor memory layout for an assembly file.
+The file format shares a lot with the in-editor memory layout for an assembly file.
 
 
 # Use of PETSCII vs Screen codes in file format (and memory representation)
