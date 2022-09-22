@@ -86,8 +86,11 @@ valueDef       = VP_HEX / VP_DEC / VP_BIN / VP_OCT / VP_EXP / VP_LAB
                                 ; bit 5-7, if applicable specifies the base of the operand (for example with AM_IMM)
                                 ; or whether the value comes from a label or expression
 
-directive      = DIR_BYTE 1*(valueDef byteListValue)    ; the valueDef also represents the ',' between values
-              /= DIR_WORD 1*(valueDef wordListValue)    ; valueDef must be != VP_CHR
+                                ; TODO: Consider or'ing the column and valueDef together, meaning only 32 spaces between values and 
+                                ;       following ','. This is a limitation but saves a lot of bytes in large value lists in a source file.
+                                ;       In my experience the ',' typically always directly follows the previous value anyway.
+directive      = DIR_BYTE 1*(column valueDef column byteListValue)    ; the valueDef also represents the ',' between values
+              /= DIR_WORD 1*(column valueDef column wordListValue)    ; valueDef must be != VP_CHR
               /= DIR_TEXT column *VCHAR TEND
               /= 
 
@@ -96,7 +99,7 @@ DIR_WORD       = 2      l .word
 DIR_TEXT       = 3      l .text
 DIR_
 
-byteListValue  = column (BYTE / labelUse / expression)
+byteListValue  = BYTE / labelUse / expression
 
 AM_IMP         = 0             ; implied        -> valueDef must == 0, no operValue is allowed
 AM_ACC         = 1             ; accumulator    -> operValue may be only ['a' / 'A']
