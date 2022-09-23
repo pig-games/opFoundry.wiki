@@ -56,8 +56,8 @@ lineSize       = BYTE                   ; specifies length to tokenised line fro
 
 lineAddress    = WORD
 
-lineContent    = labelDef [instruction / directive] [comment]
-              =/ instruction / directive [comment]
+lineContent    = [labelDef] instruction / directive / macroUse [comment]
+              =/ labelDef [comment]
               =/ comment
               =/ macroDef [comment]
               
@@ -68,10 +68,11 @@ instToken      = BYTE
 instOperand    = column (addressingMode | valueDef) [operValue]
 operValue      = value
               =/ 'a' / 'A'     ; only for addressingMode AM_ACC
+macroUse       = labelUse column [instOperand]
 
-value          = BYTE      
-              =/ WORD      
-              =/ labelUse  
+value          = BYTE
+              =/ WORD
+              =/ labelUse
               =/ expression
 
 labelUse       = column symbol *symbol    ; unresolved label: the '.' separated names representing the fully qualified label
@@ -95,8 +96,8 @@ directive      = DIR_BYTE 1*(column valueDef column byteListValue)    ; the valu
               /= 
 
 DIR_BYTE       = 1      ; .byte
-DIR_WORD       = 2      l .word
-DIR_TEXT       = 3      l .text
+DIR_WORD       = 2      ; .word
+DIR_TEXT       = 3      ; .text
 DIR_
 
 byteListValue  = BYTE / labelUse / expression
