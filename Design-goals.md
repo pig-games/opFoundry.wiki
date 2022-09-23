@@ -1,6 +1,6 @@
 This editor/assembler has some very specific design goals.
 
-1. Run natively on the Commodore 64 (provisions for C64 like machines)
+1. Run natively on the Commodore/Ultimate 64 (provisions for C64 like machines)
 2. Use REU, SCPU, SD2IEC (and equivalent on Ultimate64)
 3. Support the full 6502 instruction set (with provisions for 65(ce)02 etc.) and addressing modes.
 4. UI/Editor
