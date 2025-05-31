@@ -63,12 +63,12 @@ lineContent    = [labelDef] instruction / directive / macroUse [comment]
               
 column         = BYTE
 labelDef       = column symbol
-instruction    = column instToken column [instOperand]
+instruction    = column instToken [instOperand]
 instToken      = BYTE
 instOperand    = column (addressingMode | valueDef) [operValue]
 operValue      = value
               =/ 'a' / 'A'     ; only for addressingMode AM_ACC
-macroUse       = labelUse column [instOperand]
+macroUse       = labelUse [instOperand]
 
 value          = BYTE
               =/ WORD
