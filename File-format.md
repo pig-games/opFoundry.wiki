@@ -63,12 +63,12 @@ lineContent    = [labelDef] instruction / directive / macroUse [comment]
               
 column         = BYTE
 labelDef       = column symbol
-instruction    = column instToken column [instOperand]
+instruction    = column instToken [instOperand]
 instToken      = BYTE
 instOperand    = column (addressingMode | valueDef) [operValue]
 operValue      = value
               =/ 'a' / 'A'     ; only for addressingMode AM_ACC
-macroUse       = labelUse column [instOperand]
+macroUse       = labelUse [instOperand]
 
 value          = BYTE
               =/ WORD
@@ -83,7 +83,7 @@ addressingMode = AM_IMP / AM_ACC / AM_IMM / AM_IMW / AM_BP  / AM_BPQ / AM_BPX / 
               =/ AM_REL / AM_RLW / AM_XIN / AM_INY / AM_INZ / AM_IND / AM_BPR
                                ; bit 0-4
 
-valueDef       = VP_HEX / VP_DEC / VP_BIN / VP_OCT / VP_EXP / VP_LAB 
+valueDef       = VD_HEX / VD_DEC / VD_BIN / VD_OCT / VD_EXP / VD_LAB 
                                 ; bit 5-7, if applicable specifies the base of the operand (for example with AM_IMM)
                                 ; or whether the value comes from a label or expression
 
@@ -120,13 +120,13 @@ AM_INZ         = 14
 AM_IND         = 15
 AM_BPR         = 16                               
 
-VP_HEX         = 1<<5           ; hexadecimal, e.g.: $0A
-VP_DEC         = 2<<5           ; decimal, e.g.:     10
-VP_BIN         = 3<<5           ; binary, e.g.:      %00001010
-VP_OCT         = 4<<5           ; octal, e.g.:       o12
-VP_EXP         = 5<<5           ; expression, e.g.:  SomeLabel + 1
-VP_LAB         = 6<<5           ; label, e.g.:       SomeLabel
-VP_CHR         = 7<<5           ; literal character, e.g. 'a'
+VD_HEX         = 1<<5           ; hexadecimal, e.g.: $0A
+VD_DEC         = 2<<5           ; decimal, e.g.:     10
+VD_BIN         = 3<<5           ; binary, e.g.:      %00001010
+VD_OCT         = 4<<5           ; octal, e.g.:       o12
+VD_EXP         = 5<<5           ; expression, e.g.:  SomeLabel + 1
+VD_LAB         = 6<<5           ; label, e.g.:       SomeLabel
+VD_CHR         = 7<<5           ; literal character, e.g. 'a'
 ```
 
 

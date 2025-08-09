@@ -1,6 +1,4 @@
-# Design goals (updated)
-
-> **Authoritative source:** This page reflects the current goals as defined in the latest `README.md` and recent strategic discussions.
+# Design goals
 
 ## Core identity
 **asm465** is a native-first, self-hosting editor/assembler for modern or expanded 65xx-based machines (Mega65, C64-class with Ultimate64/C64OS/REU/SD2IEC), with a file-compatible cross‑development environment written in Rust. It is designed for a fast, live, assembly‑centric workflow with modern features while targeting larger CPU variants (45GS02 / 65CE02).
@@ -62,4 +60,3 @@ The crossdev version uses a 6502 simulator to host a custom target of the same a
 - Perfect replication of external assembler syntax.
 - Generic multi-language IDE features.
 - Floating window UI paradigms.
-
